@@ -3,9 +3,792 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Placeholder</title>
+    <meta name="theme-color" content="#f5f6f3">
+    <meta name="description" content="A wireframe for an age-aware personal metrics calculator.">
+    <title>Form &amp; Figure — Personal metrics</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #202b2a;
+        --muted: #687674;
+        --line: #d7ddda;
+        --paper: #fff;
+        --canvas: #f5f6f3;
+        --accent: #28675b;
+        --accent-soft: #e8f0ed;
+        --radius: 16px;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--canvas);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      button, input, select { font: inherit; }
+      button, select { cursor: pointer; }
+
+      .site-header {
+        height: 72px;
+        padding: 0 max(24px, calc((100% - 1120px) / 2));
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 750;
+        letter-spacing: -0.035em;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid #d5e4de;
+        border-radius: 11px;
+        font-size: 18px;
+      }
+
+      .header-link {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      main {
+        width: min(1120px, calc(100% - 48px));
+        margin: 0 auto;
+        padding: 54px 0 64px;
+      }
+
+      .intro { margin-bottom: 30px; }
+
+      .intro-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 9px;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+      }
+
+      .demo-badge {
+        padding: 4px 8px;
+        color: #53625d;
+        background: #e9ece8;
+        border: 1px solid #dce1dc;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 4vw, 42px);
+        line-height: 1.12;
+        letter-spacing: -.05em;
+      }
+
+      .intro-copy {
+        max-width: 570px;
+        margin: 13px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .progress {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .progress-step {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--ink);
+      }
+
+      .step-number {
+        width: 25px;
+        height: 25px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        background: var(--accent);
+        border-radius: 50%;
+        font-size: 11px;
+      }
+
+      .progress-rule {
+        width: 38px;
+        height: 1px;
+        background: var(--line);
+      }
+
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+        align-items: start;
+        gap: 20px;
+      }
+
+      .panel {
+        overflow: hidden;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: 0 5px 18px rgb(28 43 40 / 3%);
+      }
+
+      .panel-heading {
+        padding: 21px 24px 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .panel-heading h2 {
+        margin: 0;
+        font-size: 17px;
+        letter-spacing: -.025em;
+      }
+
+      .panel-heading p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .form-body { padding: 22px 24px 24px; }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 19px 16px;
+      }
+
+      .field { min-width: 0; }
+      .field-full { grid-column: 1 / -1; }
+
+      label, .field-label {
+        display: block;
+        margin: 0 0 7px;
+        color: #33413f;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .optional {
+        margin-left: 4px;
+        color: #899491;
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      input, select {
+        width: 100%;
+        height: 44px;
+        padding: 0 12px;
+        color: var(--ink);
+        background: #fff;
+        border: 1px solid #cbd4d0;
+        border-radius: 9px;
+        outline: none;
+      }
+
+      input::placeholder { color: #a1aaa7; }
+      input:focus, select:focus, button:focus-visible, a:focus-visible {
+        outline: 3px solid #a9cec2;
+        outline-offset: 2px;
+      }
+
+      .unit-switch {
+        display: inline-flex;
+        padding: 3px;
+        background: #f0f3f1;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+      }
+
+      .unit-button {
+        min-width: 91px;
+        padding: 7px 12px;
+        color: var(--muted);
+        background: transparent;
+        border: 0;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .unit-button[aria-pressed="true"] {
+        color: var(--ink);
+        background: #fff;
+        box-shadow: 0 1px 3px rgb(28 43 40 / 12%);
+      }
+
+      .field-hint {
+        margin: 6px 0 0;
+        color: #788481;
+        font-size: 11px;
+      }
+
+      .measure-input {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .measure-input input { min-width: 0; }
+
+      .unit-suffix {
+        flex: 0 0 auto;
+        min-width: 31px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .height-imperial {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        width: 100%;
+      }
+
+      [hidden] { display: none !important; }
+
+      .form-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 23px;
+        padding-top: 19px;
+        border-top: 1px solid #e8ece9;
+      }
+
+      .privacy-note {
+        max-width: 220px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .primary-button {
+        min-height: 43px;
+        padding: 0 17px;
+        color: #fff;
+        background: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 750;
+      }
+
+      .primary-button:hover { background: #1f554b; }
+
+      .results-content { padding: 20px 22px 22px; }
+
+      .sample-banner {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 13px;
+        color: #53625d;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+      }
+
+      .sample-dot {
+        width: 7px;
+        height: 7px;
+        background: #c28b45;
+        border-radius: 50%;
+      }
+
+      .score-card {
+        padding: 18px;
+        color: #fff;
+        background: #285d52;
+        border-radius: 13px;
+      }
+
+      .score-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .score-label {
+        display: block;
+        color: #c8ddd6;
+        font-size: 10px;
+        font-weight: 750;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+      }
+
+      .score-number {
+        display: flex;
+        align-items: baseline;
+        gap: 7px;
+        margin-top: 3px;
+      }
+
+      .score-number strong {
+        font-size: 42px;
+        line-height: 1.1;
+        letter-spacing: -.06em;
+      }
+
+      .score-number span {
+        color: #d3e2dd;
+        font-size: 11px;
+      }
+
+      .score-tag {
+        padding: 6px 9px;
+        color: #e5eee9;
+        background: rgb(255 255 255 / 12%);
+        border: 1px solid rgb(255 255 255 / 16%);
+        border-radius: 7px;
+        font-size: 9px;
+        font-weight: 650;
+        line-height: 1.35;
+        text-align: right;
+      }
+
+      .range-track {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr 1fr;
+        gap: 4px;
+        margin-top: 17px;
+      }
+
+      .range-track span {
+        height: 5px;
+        background: rgb(255 255 255 / 24%);
+        border-radius: 5px;
+      }
+
+      .range-track span:nth-child(2) { background: #b7d6c9; }
+
+      .range-marker {
+        position: absolute;
+        top: -4px;
+        left: 48%;
+        width: 13px;
+        height: 13px;
+        background: #fff;
+        border: 3px solid #b7d6c9;
+        border-radius: 50%;
+      }
+
+      .range-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 6px;
+        color: #d3e2dd;
+        font-size: 9px;
+      }
+
+      .supporting-metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 11px;
+      }
+
+      .supporting-card {
+        min-height: 100px;
+        padding: 13px;
+        background: #f8faf8;
+        border: 1px solid #e2e8e4;
+        border-radius: 11px;
+      }
+
+      .supporting-label {
+        display: block;
+        color: #74817d;
+        font-size: 9px;
+        font-weight: 750;
+        letter-spacing: .07em;
+        text-transform: uppercase;
+      }
+
+      .supporting-value {
+        display: block;
+        margin-top: 8px;
+        color: var(--ink);
+        font-size: 20px;
+        font-weight: 750;
+        letter-spacing: -.04em;
+      }
+
+      .supporting-value small {
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 550;
+        letter-spacing: 0;
+      }
+
+      .supporting-note {
+        display: block;
+        margin-top: 2px;
+        color: #899491;
+        font-size: 9px;
+      }
+
+      .profile-strip {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 11px;
+        padding: 11px 13px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+
+      .profile-avatar {
+        width: 31px;
+        height: 31px;
+        display: grid;
+        flex: 0 0 auto;
+        place-items: center;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-radius: 50%;
+        font-size: 10px;
+        font-weight: 750;
+      }
+
+      .profile-strip strong {
+        display: block;
+        font-size: 11px;
+      }
+
+      .profile-strip span {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .profile-strip .sample-value {
+        margin-left: auto;
+        color: #8a9691;
+        font-size: 9px;
+      }
+
+      .disclaimer {
+        margin: 17px 0 0;
+        padding: 11px 12px;
+        color: #687674;
+        background: #f6f7f5;
+        border-radius: 8px;
+        font-size: 10px;
+      }
+
+      .disclaimer strong { color: #46534f; }
+
+      .age-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        margin-top: 16px;
+        padding: 12px 13px;
+        color: #5d6865;
+        background: #f4f6f4;
+        border: 1px solid #e2e7e3;
+        border-radius: 9px;
+        font-size: 11px;
+      }
+
+      .age-note span:first-child {
+        color: var(--accent);
+        font-weight: 800;
+      }
+
+      .status-message {
+        min-height: 17px;
+        margin: 9px 0 0;
+        color: var(--accent);
+        font-size: 11px;
+      }
+
+      @media (max-width: 960px) {
+        .site-header { height: 64px; }
+        main { padding-top: 38px; }
+        .workspace { grid-template-columns: 1fr; }
+        .workspace > * { min-width: 0; }
+        .results-panel { min-height: auto; }
+        .results-content { padding: 18px; }
+      }
+
+      @media (max-width: 480px) {
+        .site-header { padding: 0 18px; }
+        main { width: calc(100% - 36px); padding-top: 30px; }
+        .header-link { font-size: 12px; }
+        .progress { gap: 7px; font-size: 10px; }
+        .progress-rule { width: 18px; }
+        .panel-heading { padding: 18px 18px 15px; }
+        .form-body, .results-content { padding: 18px; }
+        .field-grid { gap: 16px 10px; }
+        .field-grid > .field:not(.field-full) { grid-column: 1 / -1; }
+        .form-footer { align-items: flex-start; flex-direction: column; }
+        .primary-button { width: 100%; }
+      }
+    </style>
   </head>
   <body>
-    <p>this is a placeholder for your app/site!</p>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Form and Figure home">
+        <span class="brand-mark" aria-hidden="true">f.</span>
+        <span>form &amp; figure</span>
+      </a>
+      <a class="header-link" href="#about">How it works <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-meta">
+          <p class="eyebrow">Personal metrics · wireframe</p>
+          <span class="demo-badge">Sample profile</span>
+        </div>
+        <h1>A clearer picture<br>starts with you.</h1>
+        <p class="intro-copy">Add a few details to see a personal snapshot. The experience is designed to adapt its metrics and guidance to different ages and body sizes.</p>
+      </section>
+
+      <nav class="progress" aria-label="Progress">
+        <span class="progress-step"><span class="step-number">1</span> Your details</span>
+        <span class="progress-rule" aria-hidden="true"></span>
+        <span>2&nbsp; Your snapshot</span>
+      </nav>
+
+      <div class="workspace">
+        <section class="panel" aria-labelledby="details-title">
+          <div class="panel-heading">
+            <h2 id="details-title">Your details</h2>
+            <p>Use your current measurements for a more relevant estimate.</p>
+          </div>
+          <form id="metrics-form" class="form-body">
+            <div class="field-grid">
+              <div class="field">
+                <label for="age">Age</label>
+                <div class="measure-input">
+                  <input id="age" name="age" type="number" min="2" max="120" value="28" inputmode="numeric" required>
+                  <span class="unit-suffix">years</span>
+                </div>
+                <p class="field-hint">Age helps determine which metrics are appropriate.</p>
+              </div>
+              <div class="field">
+                <label for="profile">Profile</label>
+                <select id="profile" name="profile" required>
+                  <option value="" disabled>Select an option</option>
+                  <option selected>Adult (18+)</option>
+                  <option>Teen (13–17)</option>
+                  <option>Child (2–12)</option>
+                </select>
+                <p class="field-hint">Different age groups need different references.</p>
+              </div>
+              <div class="field field-full">
+                <span class="field-label" id="units-label">Measurement units</span>
+                <div class="unit-switch" role="group" aria-labelledby="units-label">
+                  <button class="unit-button" type="button" data-units="metric" aria-pressed="true">Metric</button>
+                  <button class="unit-button" type="button" data-units="imperial" aria-pressed="false">Imperial</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="height-cm">Height</label>
+                <div id="metric-height" class="measure-input">
+                  <input id="height-cm" name="height-cm" type="number" min="30" max="260" value="172" inputmode="decimal" required>
+                  <span class="unit-suffix">cm</span>
+                </div>
+                <div id="imperial-height" class="height-imperial" hidden>
+                  <div class="measure-input">
+                    <input id="height-ft" name="height-ft" type="number" min="1" max="8" placeholder="Feet" inputmode="numeric" aria-label="Height in feet" disabled>
+                    <span class="unit-suffix">ft</span>
+                  </div>
+                  <div class="measure-input">
+                    <input id="height-in" name="height-in" type="number" min="0" max="11.9" step="0.1" placeholder="Inches" inputmode="decimal" aria-label="Additional height in inches" disabled>
+                    <span class="unit-suffix">in</span>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="weight">Weight</label>
+                <div class="measure-input">
+                  <input id="weight" name="weight" type="number" min="2" max="700" step="0.1" value="68" inputmode="decimal" required>
+                  <span id="weight-unit" class="unit-suffix">kg</span>
+                </div>
+              </div>
+              <div class="field field-full">
+                <label for="activity">Activity level <span class="optional">Optional</span></label>
+                <select id="activity" name="activity">
+                  <option value="">Choose if you'd like</option>
+                  <option>Mostly sitting</option>
+                  <option selected>Lightly active</option>
+                  <option>Active</option>
+                  <option>Very active</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-footer">
+              <p class="privacy-note">Sample inputs are shown to demonstrate the finished layout.</p>
+              <button class="primary-button" type="submit">Update sample view <span aria-hidden="true">→</span></button>
+            </div>
+            <p id="form-status" class="status-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel results-panel" aria-labelledby="results-title">
+          <div class="panel-heading">
+            <h2 id="results-title">Your snapshot</h2>
+            <p>A quick look at the kind of insight you could see.</p>
+          </div>
+          <div class="results-content">
+            <div class="sample-banner">
+              <span class="sample-dot" aria-hidden="true"></span>
+              <span>Illustrative results</span>
+              <span>·</span>
+              <span>not a live calculation</span>
+            </div>
+            <div class="score-card">
+              <div class="score-top">
+                <div>
+                  <span class="score-label">Body mass index</span>
+                  <div class="score-number"><strong>23.0</strong><span>kg/m²</span></div>
+                </div>
+                <span class="score-tag">Adult profile<br>sample value</span>
+              </div>
+              <div class="range-track" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <i class="range-marker"></i>
+              </div>
+              <div class="range-labels">
+                <span>Illustrative position only</span>
+                <span>Not assessed</span>
+              </div>
+            </div>
+            <div class="supporting-metrics">
+              <div class="supporting-card">
+                <span class="supporting-label">Daily energy estimate</span>
+                <span class="supporting-value">2,050 <small>kcal / day</small></span>
+                <span class="supporting-note">Example figure</span>
+              </div>
+              <div class="supporting-card">
+                <span class="supporting-label">Height &amp; weight</span>
+                <span class="supporting-value">172 <small>cm · 68 kg</small></span>
+                <span class="supporting-note">Sample measurements</span>
+              </div>
+            </div>
+            <div class="profile-strip">
+              <span class="profile-avatar" aria-hidden="true">AM</span>
+              <div><strong>Alex Morgan</strong><span>28 years · Adult profile</span></div>
+              <span class="sample-value">Example</span>
+            </div>
+            <p class="disclaimer"><strong>Placeholder data</strong> &nbsp; Values are illustrative design content, not personal results or health guidance.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="age-note" id="about">
+        <span aria-hidden="true">i</span>
+        <span>Children and teens are still growing. Their results should use age- and growth-stage-specific references rather than adult cutoffs.</span>
+      </aside>
+    </main>
+
+    <script>
+      const unitButtons = document.querySelectorAll("[data-units]");
+      const metricHeight = document.getElementById("metric-height");
+      const imperialHeight = document.getElementById("imperial-height");
+      const heightCm = document.getElementById("height-cm");
+      const heightFt = document.getElementById("height-ft");
+      const heightIn = document.getElementById("height-in");
+      const weight = document.getElementById("weight");
+      const weightUnit = document.getElementById("weight-unit");
+      const form = document.getElementById("metrics-form");
+      const status = document.getElementById("form-status");
+
+      unitButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const imperial = button.dataset.units === "imperial";
+          if (imperial) {
+            const centimeters = Number(heightCm.value);
+            const kilograms = Number(weight.value);
+            if (centimeters) {
+              const totalInches = Math.round(centimeters / 2.54 * 10) / 10;
+              let feet = Math.floor(totalInches / 12);
+              let inches = Number((totalInches - feet * 12).toFixed(1));
+              if (inches >= 12) {
+                feet += 1;
+                inches = 0;
+              }
+              heightFt.value = String(feet);
+              heightIn.value = String(inches);
+            }
+            if (kilograms) weight.value = (kilograms * 2.20462).toFixed(1);
+          } else {
+            const feet = Number(heightFt.value);
+            const inches = Number(heightIn.value);
+            const pounds = Number(weight.value);
+            if (feet || inches) heightCm.value = String(Math.round((feet * 12 + inches) * 2.54));
+            if (pounds) weight.value = (pounds / 2.20462).toFixed(1);
+          }
+          unitButtons.forEach((option) => {
+            option.setAttribute("aria-pressed", String(option === button));
+          });
+          metricHeight.hidden = imperial;
+          imperialHeight.hidden = !imperial;
+          heightCm.disabled = imperial;
+          heightCm.required = !imperial;
+          heightFt.disabled = !imperial;
+          heightFt.required = imperial;
+          heightIn.disabled = !imperial;
+          heightIn.required = imperial;
+          weightUnit.textContent = imperial ? "lb" : "kg";
+          weight.max = imperial ? "1500" : "700";
+          status.textContent = "";
+        });
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        status.textContent = "Static sample view: the example results do not update from these inputs.";
+      });
+    </script>
   </body>
 </html>
