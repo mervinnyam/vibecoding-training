@@ -454,9 +454,10 @@
         display: block;
         margin-top: 8px;
         color: var(--ink);
-        font-size: 20px;
+        font-size: clamp(15px, 2vw, 20px);
         font-weight: 750;
         letter-spacing: -.04em;
+        overflow-wrap: anywhere;
       }
 
       .supporting-value small {
@@ -682,9 +683,9 @@
           <div class="results-content">
             <div class="sample-banner">
               <span class="sample-dot" aria-hidden="true"></span>
-              <span>Illustrative results</span>
+              <span>Preview data</span>
               <span>·</span>
-              <span>not a live calculation</span>
+              <span>recalculate on update</span>
             </div>
             <div class="score-card">
               <div class="score-top">
@@ -692,35 +693,38 @@
                   <span class="score-label">Body mass index</span>
                   <div class="score-number"><strong>23.0</strong><span>kg/m²</span></div>
                 </div>
-                <span class="score-tag">Adult profile<br>sample value</span>
+                <span class="score-tag" id="profile-tag">Adult profile<br>example</span>
               </div>
               <div class="range-track" aria-hidden="true">
                 <span></span><span></span><span></span>
                 <i class="range-marker"></i>
               </div>
               <div class="range-labels">
-                <span>Illustrative position only</span>
-                <span>Not assessed</span>
+                <span>Numerical value only</span>
+                <span>No category applied</span>
               </div>
             </div>
             <div class="supporting-metrics">
               <div class="supporting-card">
-                <span class="supporting-label">Daily energy estimate</span>
-                <span class="supporting-value">2,050 <small>kcal / day</small></span>
-                <span class="supporting-note">Example figure</span>
+                <span class="supporting-label">Activity level</span>
+                <span class="supporting-value" id="activity-value">Lightly active</span>
+                <span class="supporting-note">Entered preference</span>
               </div>
               <div class="supporting-card">
                 <span class="supporting-label">Height &amp; weight</span>
-                <span class="supporting-value">172 <small>cm · 68 kg</small></span>
-                <span class="supporting-note">Sample measurements</span>
+                <span class="supporting-value" id="measurement-summary">
+                  <span id="height-summary">172</span> <small id="height-summary-unit">cm</small> ·
+                  <span id="weight-summary">68</span> <small id="weight-summary-unit">kg</small>
+                </span>
+                <span class="supporting-note">Entered measurements</span>
               </div>
             </div>
             <div class="profile-strip">
-              <span class="profile-avatar" aria-hidden="true">AM</span>
-              <div><strong>Alex Morgan</strong><span>28 years · Adult profile</span></div>
-              <span class="sample-value">Example</span>
+              <span class="profile-avatar" id="profile-avatar" aria-hidden="true">28</span>
+              <div><strong>Your profile</strong><span id="profile-summary">28 years · Adult (18+)</span></div>
+              <span class="sample-value">Preview</span>
             </div>
-            <p class="disclaimer"><strong>Placeholder data</strong> &nbsp; Values are illustrative design content, not personal results or health guidance.</p>
+            <p class="disclaimer"><strong>Informational only</strong> &nbsp; BMI is a numerical measure, not a health assessment. Interpretation varies by age and growth stage.</p>
           </div>
         </section>
       </div>
@@ -742,6 +746,18 @@
       const weightUnit = document.getElementById("weight-unit");
       const form = document.getElementById("metrics-form");
       const status = document.getElementById("form-status");
+      const age = document.getElementById("age");
+      const profile = document.getElementById("profile");
+      const activity = document.getElementById("activity");
+      const bmiValue = document.querySelector(".score-number strong");
+      const profileTag = document.getElementById("profile-tag");
+      const profileAvatar = document.getElementById("profile-avatar");
+      const profileSummary = document.getElementById("profile-summary");
+      const activityValue = document.getElementById("activity-value");
+      const heightSummary = document.getElementById("height-summary");
+      const heightSummaryUnit = document.getElementById("height-summary-unit");
+      const weightSummary = document.getElementById("weight-summary");
+      const weightSummaryUnit = document.getElementById("weight-summary-unit");
 
       unitButtons.forEach((button) => {
         button.addEventListener("click", () => {
@@ -787,7 +803,30 @@
 
       form.addEventListener("submit", (event) => {
         event.preventDefault();
-        status.textContent = "Static sample view: the example results do not update from these inputs.";
+        const imperial = heightCm.disabled;
+        const centimeters = imperial
+          ? (Number(heightFt.value) * 12 + Number(heightIn.value)) * 2.54
+          : Number(heightCm.value);
+        const kilograms = imperial
+          ? Number(weight.value) / 2.20462
+          : Number(weight.value);
+        const bmi = kilograms / Math.pow(centimeters / 100, 2);
+        const selectedProfile = profile.options[profile.selectedIndex].text;
+        const selectedActivity = activity.value || "Not selected";
+        const format = (value) => Number(value).toLocaleString(undefined, { maximumFractionDigits: 1 });
+
+        bmiValue.textContent = bmi.toFixed(1);
+        profileTag.textContent = selectedProfile;
+        profileAvatar.textContent = age.value;
+        profileSummary.textContent = `${age.value} years · ${selectedProfile}`;
+        activityValue.textContent = selectedActivity;
+        heightSummary.textContent = imperial
+          ? `${heightFt.value} ft ${format(heightIn.value)}`
+          : format(heightCm.value);
+        heightSummaryUnit.textContent = imperial ? "in" : "cm";
+        weightSummary.textContent = format(weight.value);
+        weightSummaryUnit.textContent = imperial ? "lb" : "kg";
+        status.textContent = "Preview updated from your details.";
       });
     </script>
   </body>
